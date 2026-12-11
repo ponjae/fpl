@@ -17,6 +17,7 @@ export const BasePath = '/api';
 export const Routes = {
   // Auth
   Signup: '/auth/signup',
+  Me: '/auth/me',
   Login: '/auth/login',
   Logout: '/auth/logout',
 

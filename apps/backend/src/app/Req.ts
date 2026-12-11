@@ -1,3 +1,4 @@
+import type { PublicUser } from '@fpl/contracts/fpl';
 import { Req as BaseReq } from '@fpl/express-app';
 
 /**
@@ -5,6 +6,6 @@ import { Req as BaseReq } from '@fpl/express-app';
  * Extends the base request with additional functionality as needed.
  */
 export class Req<T = unknown> extends BaseReq<T> {
-  // Add FPL-specific request methods here as needed
-  // For example: getFPLTeamId(), getUserPreferences(), etc.
+  /** Safe identity attached by the route-level authentication middleware. */
+  public auth?: PublicUser;
 }

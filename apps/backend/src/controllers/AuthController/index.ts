@@ -4,6 +4,7 @@ import { Decorators } from '@fpl/fpl-express';
 import { Method } from '@fpl/network';
 import bcrypt from 'bcrypt';
 import { ApplicationController, Req, Res, toAppError } from '../../app';
+import { RequireAuth } from '../../middlewares/RequireAuth';
 import User from '../../models/user';
 
 export class AuthController extends ApplicationController {
@@ -47,5 +48,21 @@ export class AuthController extends ApplicationController {
       },
       201
     );
+  }
+
+  /**
+   * Get the authenticated user's public profile.
+   *
+   * @param req - the request object.
+   * @param res - the response object.
+   */
+  @Decorators.Middleware(RequireAuth)
+  @Decorators.Route(Method.Get, Routes.Me)
+  public async getMe(req: Req, res: Res<PublicUser>): Promise<void> {
+    if (!req.auth) {
+      throw toAppError('Unauthorized', 401, 'unauthorized');
+    }
+
+    res.send(req.auth);
   }
 }
