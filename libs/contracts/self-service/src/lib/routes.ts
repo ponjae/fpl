@@ -15,6 +15,11 @@ export const BasePath = '/api';
  * These are relative to `BasePath`. Full paths are `/api<route>`.
  */
 export const Routes = {
+  // Auth
+  Signup: '/auth/signup',
+  Login: '/auth/login',
+  Logout: '/auth/logout',
+
   // Players — order matters in Express: register the literal '/players/top'
   // before '/players/:id' so the literal segment is not swallowed by :id.
   Players: '/players',

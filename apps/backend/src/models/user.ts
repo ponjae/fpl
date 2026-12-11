@@ -8,7 +8,7 @@ const userSchema = new mongoose.Schema({
     minlength: 3,
     maxlength: 30,
   },
-  passwordHash: String,
+  passwordHash: { type: String, required: true },
   createdAt: { type: Date, default: Date.now },
 });
 

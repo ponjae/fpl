@@ -3,6 +3,7 @@ import { JsonBodyMiddleware } from '@fpl/express-app';
 import { Server } from '@fpl/fpl-express';
 import mongoose from 'mongoose';
 import { Application, ApplicationContext } from './app';
+import { AuthController } from './controllers/AuthController';
 import { DataController } from './controllers/DataController';
 import { FixtureController } from './controllers/FixtureController';
 import { GameweekController } from './controllers/GameweekController';
@@ -10,12 +11,14 @@ import { PlayerController } from './controllers/PlayerController';
 import { SquadController } from './controllers/SquadController';
 import { TeamController } from './controllers/TeamController';
 import { TransferController } from './controllers/TransferController';
+import User from './models/user';
 
 (async () => {
   try {
     const context = new ApplicationContext();
     const middlewares = [new JsonBodyMiddleware()];
     const controllers = [
+      new AuthController(context),
       new DataController(context),
       new FixtureController(context),
       // GameweekController registers '/gameweeks/current' before '/gameweeks/:id'
@@ -36,14 +39,9 @@ import { TransferController } from './controllers/TransferController';
       throw new Error('MONGO_DB_URI is not defined');
     }
 
-    await mongoose
-      .connect(mongoUri, { family: 4 })
-      .then(() => {
-        console.info('connected to MongoDB');
-      })
-      .catch((connectionError) => {
-        console.error('error connecting to MongoDB:', connectionError.message);
-      });
+    await mongoose.connect(mongoUri, { family: 4 });
+    console.info('connected to MongoDB');
+    await User.init();
 
     const port = await Server.start(app);
     console.info(`node: ${process.version}`);

@@ -5,3 +5,4 @@ export * from './team';
 export * from './processed';
 export * from './squad';
 export * from './responses';
+export * from './auth';
